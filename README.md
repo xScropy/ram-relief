@@ -1,6 +1,6 @@
 # RAM Relief
 
-A small Windows tool that frees RAM and closes the apps that eat it, with a dark, `htop`-style interface. It is a single PowerShell script, so there is nothing to install.
+A small Windows tool that frees RAM and closes the apps that eat it, with a dark, `htop`-style interface. It can wait next to the clock using about 1 MB of RAM, or run without installing anything.
 
 ![RAM Relief window with sample data](docs/screenshot.png)
 
@@ -10,11 +10,22 @@ A small Windows tool that frees RAM and closes the apps that eat it, with a dark
    ```
    git clone https://github.com/xScropy/ram-relief.git
    ```
-2. Double-click `RamRelief.cmd`. Keep it in the same folder as `RamRelief.ps1`.
+2. Double-click `Install.cmd`. No admin rights are needed.
+3. Press **Ctrl+Alt+R**, or click the green bars icon next to the clock. If you don't see it, look under the **^** arrow and drag it out.
 
-Windows may show a security warning the first time, because the file came from the internet. The whole tool is in `RamRelief.ps1` if you want to read it before running it.
+To use it without installing, double-click `RamRelief.cmd` instead.
+
+Windows may show a security warning the first time, because the file came from the internet. All of the code is here in plain text (`RamRelief.ps1`, `RamReliefTray.cs` and `Setup.ps1`) if you want to read it before running it.
 
 Made for Windows 11, using the Windows PowerShell 5.1 that comes with it.
+
+## The icon next to the clock
+
+- **Click it** or press **Ctrl+Alt+R** to open the window. Closing the window ends it completely; only the icon stays.
+- **Right-click it** for Light clean, Full clean and Quit.
+- **Point at it** to see how much RAM is in use.
+
+It starts when you sign in. It does nothing until you use it, and never cleans or closes anything by itself.
 
 ## How to use it
 
@@ -69,6 +80,12 @@ The buttons above the list filter it: All, Open, Background, Suggested, Disliked
 - After a full clean, apps may open a little slower the first time, because Windows has to rebuild its cache.
 - RAM per app is an estimate.
 - Some apps start again by themselves after being closed.
+
+## Install details
+
+`Install.cmd` copies the tool to `%LOCALAPPDATA%\Programs\RAM Relief`, builds the icon program with the C# compiler that comes with Windows, and adds shortcuts to the Start menu and to startup. Run it again to update; your disliked list is kept.
+
+To remove everything, including the disliked list, run `Uninstall.cmd` from that folder. To only stop it from starting when you sign in, turn off RAM Relief in **Settings > Apps > Startup**.
 
 ## Customize
 

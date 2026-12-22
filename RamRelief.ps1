@@ -660,6 +660,8 @@ Initialize-RamNative
 $form = New-Object System.Windows.Forms.Form
 $form.SuspendLayout()
 $form.Text = 'RAM Relief'
+$iconPath = Join-Path $PSScriptRoot 'RamRelief.ico'
+if (Test-Path -LiteralPath $iconPath) { $form.Icon = New-Object System.Drawing.Icon($iconPath) }
 $form.Font = New-Object System.Drawing.Font('Consolas', 10)
 $form.StartPosition = 'CenterScreen'
 $form.BackColor = $colors.Back
