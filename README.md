@@ -1,31 +1,46 @@
+<p align="center"><img src="docs/banner.png" alt="RAM Relief: free memory and close what is eating it, from the keyboard"></p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/platform-Windows%2011-444?style=flat-square" alt="Platform: Windows 11">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-444?style=flat-square" alt="License: MIT"></a>
+  <a href="https://github.com/xScropy/ram-relief"><img src="https://img.shields.io/github/stars/xScropy/ram-relief?style=flat-square" alt="Stars"></a>
+</p>
+
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#keys">Keys</a> ·
+  <a href="#what-happens-when-it-closes-an-app">Is it safe?</a>
+</p>
+
 # RAM Relief
 
-A small Windows tool that frees RAM and closes the apps that eat it, with a dark, `htop`-style interface. It can wait next to the clock using about 1 MB of RAM, or run without installing anything.
+When Windows gets slow, you want two things: some memory back, and to know what took it. RAM Relief does both in a dark, `htop`-style window that opens with **Ctrl+Alt+R**.
 
-![RAM Relief window with sample data](docs/screenshot.png)
+It waits next to the clock using about 1 MB of RAM. It never cleans or closes anything by itself.
 
-## Get started
+<p align="center">
+  <img src="docs/screenshot.png" alt="RAM Relief with sample data">
+</p>
 
-1. Click **Code > Download ZIP** on this page and extract it. Or clone it:
-   ```
-   git clone https://github.com/xScropy/ram-relief.git
-   ```
+## Features
+
+- **Light clean** gives back memory that programs are not using. Nothing closes, and no admin rights are needed.
+- **Full clean** also clears the Windows file cache.
+- **Close several apps at once**, after you check the list.
+- **Suggestions** for updaters and helpers running without a window.
+- **A list of apps you dislike**, closed together with one key.
+- **Nothing hidden.** It is plain text you can read before you run it, using the PowerShell that comes with Windows.
+
+## Install
+
+1. [Download the ZIP](https://github.com/xScropy/ram-relief/archive/refs/heads/main.zip) and extract it.
 2. Double-click `Install.cmd`. No admin rights are needed.
-3. Press **Ctrl+Alt+R**, or click the green bars icon next to the clock. If you don't see it, look under the **^** arrow and drag it out.
+3. Press **Ctrl+Alt+R**, or click the green bars next to the clock. If you do not see them, look under the **^** arrow.
 
-To use it without installing, double-click `RamRelief.cmd` instead.
+**Only want to try it?** Double-click `RamRelief.cmd`. It runs without installing.
 
-Windows may show a security warning the first time, because the file came from the internet. All of the code is here in plain text (`RamRelief.ps1`, `RamReliefTray.cs` and `Setup.ps1`) if you want to read it before running it.
-
-Made for Windows 11, using the Windows PowerShell 5.1 that comes with it.
-
-## The icon next to the clock
-
-- **Click it** or press **Ctrl+Alt+R** to open the window. Closing the window ends it completely; only the icon stays.
-- **Right-click it** for Light clean, Full clean and Quit.
-- **Point at it** to see how much RAM is in use.
-
-It starts when you sign in. It does nothing until you use it, and never cleans or closes anything by itself.
+Windows may warn you the first time because the file came from the internet. The code is in `RamRelief.ps1`, `RamReliefTray.cs` and `Setup.ps1`.
 
 ## How to use it
 
@@ -91,3 +106,13 @@ To remove everything, including the disliked list, run `Uninstall.cmd` from that
 
 - The suggestions come from `$suggestedNames` in `RamRelief.ps1`.
 - The disliked list is saved in `RamRelief.disliked.txt` next to the script, one process name per line.
+
+## Contributing
+
+Bug reports and ideas are welcome in [Issues](https://github.com/xScropy/ram-relief/issues). For code, open a pull request that does one thing and says how you tested it.
+
+If this is useful to you, a star helps other people find it.
+
+## License
+
+[MIT](LICENSE) © xScropy
